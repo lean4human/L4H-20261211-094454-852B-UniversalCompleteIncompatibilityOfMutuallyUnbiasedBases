@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-094454-852B-UniversalCompleteIncompatibilityOfMutuallyUnbiasedBases",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine all dimensions $d\\ge 2$ in which every pair of mutually unbiased orthonormal bases of $\\mathbb C^d$ is completely incompatible.\n\nThe exact classification to verify is\n$$\n\\bigl[\\text{every mutually unbiased pair of orthonormal bases of }\\mathbb C^d\n\\text{ is completely incompatible}\\bigr]\n\\quad\\Longleftrightarrow\\quad d\\in\\{2,3,5\\}.\n$$",
+          "title": "Dimensions where every mutually unbiased pair of bases is completely incompatible",
+          "value": "This classifies exactly the dimensions in which mutual unbiasedness of two orthonormal bases forces complete incompatibility. The positive cases are dimensions two, three and five, and every other dimension at least two admits a counterexample."
+        },
+        "zh": {
+          "statement": "确定所有满足下述性质的维数 $d\\ge 2$：$\\mathbb C^d$ 中每一对互无偏正交归一基都完全不相容。\n\n待验证的完整分类为\n$$\n\\bigl[\\mathbb C^d\\text{ 中每一对互无偏正交归一基都完全不相容}\\bigr]\n\\quad\\Longleftrightarrow\\quad d\\in\\{2,3,5\\}.\n$$",
+          "title": "每一对互无偏正交归一基均完全不相容的维数",
+          "value": "该分类确定互无偏性在哪些维数中蕴含两组正交归一基完全不相容。满足这一全称性质的维数恰为二、三、五。其余每个至少为二的维数均有反例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stephan De Bièvre"
+        ],
+        "locator": "Section Six, page twenty-one, the second of the two displayed questions.",
+        "path": "README.md",
+        "prior_credit": "Stephan De Bièvre posed the classification question and identified dimensions two, three and five as positive cases. The paper excludes composite dimensions by the discrete Fourier transform and cites Terence Tao's prime-order uncertainty principle for the Fourier example in prime dimensions. The exclusion of higher prime dimensions uses a Björck-type circulant construction from quadratic characters.",
+        "revision": "1f49a8c5303b4fe06cc70b0b446fe9be237bfc9e",
+        "sha256": "ff957bf13785874c07987700d7c9d3246bfda1f5422965a73aec148b51a603ac"
+      },
+      "state": "preparing",
+      "target_digest": "9215e530d65b99a7e715d74ce2be8a5bd86b5d0dec144c8596404f03a38efeda"
+    }
+  }
 }
