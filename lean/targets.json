@@ -24,6 +24,30 @@
           "value": "该分类确定互无偏性在哪些维数中蕴含两组正交归一基完全不相容。满足这一全称性质的维数恰为二、三、五。其余每个至少为二的维数均有反例。"
         }
       },
+      "review": {
+        "boundary_cases": "The dimension bound includes two. The size bound includes equality and permits either subset to be empty. No intersection condition is asserted for larger cardinality sums.",
+        "correspondence": {
+          "conclusion": "The universal basis pair property is equivalent to the dimension being two, three or five. The reverse implication proves all three positive cases, and the forward implication requires excluding every other admissible dimension.",
+          "correspondence": "A unitary choice of coordinates identifies the ambient space with complex EuclideanSpace. The original indices are relabeled by Fin, and the coordinate projection ranges are replaced by the identical spans of the selected basis vectors.",
+          "definitions": "Mutual unbiasedness is equality of all overlap moduli with the reciprocal square root of the dimension. Complete incompatibility is the zero intersection of the two coordinate projection ranges for every allowed pair of index sets.",
+          "hypotheses": "The dimension is a natural number of at least two. The two bases are orthonormal bases of the same complex Hilbert space, and the overlap equality is an antecedent for each pair.",
+          "reviewer": "site-review-E-aqMw9a4p54L3STFLYClLB6_uHSCHvW_nZR013mc6Q",
+          "scope": "This review covers the complete second question of Section Six. Its first question separately classifies dimensions admitting at least one basis pair with both mutual unbiasedness and complete incompatibility. The earlier conjecture concerns strong noncommutativity without complete incompatibility.",
+          "source_statement": "The second displayed question in Section Six of the fixed preprint asks to classify dimensions in which all mutually unbiased basis pairs are completely incompatible."
+        },
+        "dependencies": "The target uses Mathlib for EuclideanSpace, orthonormal bases, inner products, norms, square roots, finsets and submodules. The paper supplies definitions and partial results. The classification is the proof obligation.",
+        "domains": "Natural dimensions of at least two, two ordered complex orthonormal bases, independently chosen coordinate indices and finite subsets of the full index set.",
+        "evidence": {
+          "audit_sha256": "ec5246ce89c555c5bad4d4a524aff3a6b844f4ed0204a181f97293a7c73a94e0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f4f93e63460e8983ff1f3b2ce24e330d98b054e24f01de303f1a2e79b2153931"
+        },
+        "nonvacuity": "The coordinate basis paired with the discrete Fourier basis is mutually unbiased at every admissible dimension. Counterexamples must therefore be sought among actual mutually unbiased pairs.",
+        "preparer": "site-publication-1f49a8c5303b4fe06cc70b0b446fe9be237bfc9e",
+        "reviewer": "site-review-E-aqMw9a4p54L3STFLYClLB6_uHSCHvW_nZR013mc6Q",
+        "source_sha256": "ff957bf13785874c07987700d7c9d3246bfda1f5422965a73aec148b51a603ac",
+        "target_digest": "9215e530d65b99a7e715d74ce2be8a5bd86b5d0dec144c8596404f03a38efeda"
+      },
       "source": {
         "authors": [
           "Stephan De Bièvre"
@@ -34,7 +58,7 @@
         "revision": "1f49a8c5303b4fe06cc70b0b446fe9be237bfc9e",
         "sha256": "ff957bf13785874c07987700d7c9d3246bfda1f5422965a73aec148b51a603ac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9215e530d65b99a7e715d74ce2be8a5bd86b5d0dec144c8596404f03a38efeda"
     }
   }

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Determine all dimensions $d\\ge 2$",
+      "id": "dimension-domain",
+      "lean_fragment": "∀ d : ℕ, 2 ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "give $\\mathbb C^d$ its usual Hermitian inner product. Two orthonormal bases $A=(a_i)_{i=1}^d$ and $B=(b_j)_{j=1}^d$",
+      "id": "complex-orthonormal-basis-pairs",
+      "lean_fragment": "((∀ a b : OrthonormalBasis (Fin d) ℂ (EuclideanSpace ℂ (Fin d)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "are mutually unbiased if $|\\langle a_i,b_j\\rangle|=1/\\sqrt d$ for every $i,j\\in\\{1,\\ldots,d\\}$.",
+      "id": "mutual-unbiasedness",
+      "lean_fragment": "(∀ i j : Fin d,\n        ‖(@Inner.inner ℂ (EuclideanSpace ℂ (Fin d)) _ (a i) (b j))‖ =\n          (1 : ℝ) / Real.sqrt (d : ℝ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all $S,T\\subseteq\\{1,\\ldots,d\\}$ with $|S|+|T|\\le d$",
+      "id": "coordinate-subsets-and-size",
+      "lean_fragment": "∀ S T : Finset (Fin d), S.card + T.card ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{span}_{\\mathbb C}\\{a_i:i\\in S\\}\\ \\cap\\\n\\operatorname{span}_{\\mathbb C}\\{b_j:j\\in T\\}=\\{0\\}.\n$$\nThe index subsets may be empty. The two spans are the images of the corresponding orthogonal coordinate projections.",
+      "id": "projection-ranges-and-zero-intersection",
+      "lean_fragment": "Submodule.span ℂ (a '' (↑S : Set (Fin d))) ⊓\n          Submodule.span ℂ (b '' (↑T : Set (Fin d))) = ⊥",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exact classification to verify is\n$$\n\\bigl[\\text{every mutually unbiased pair of orthonormal bases of }\\mathbb C^d\n\\text{ is completely incompatible}\\bigr]\n\\quad\\Longleftrightarrow\\quad d\\in\\{2,3,5\\}.\n$$",
+      "id": "exact-classification-both-directions",
+      "lean_fragment": "= ⊥) ↔\n      (d = 2 ∨ d = 3 ∨ d = 5))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1f49a8c5303b4fe06cc70b0b446fe9be237bfc9e",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full dimension classification. Every mutually unbiased pair is completely incompatible in dimensions two, three and five, and every other dimension of at least two requires a mutually unbiased counterexample.",
+      "credit": "Stephan De Bièvre posed the universal classification question, identified the three positive dimensions and used the discrete Fourier transform to rule out composite dimensions. Terence Tao’s uncertainty principle supports the prime dimensional Fourier example. The higher prime exclusions are addressed in the accompanying working derivation using a Björck type circulant construction.",
+      "motivation": "Mutual unbiasedness makes each individual outcome of the second basis measurement equally likely after a resolved outcome of the first. Complete incompatibility asks for a stronger separation of subspaces when groups of outcomes are retained.",
+      "statement": "Determine all dimensions $d\\ge 2$ in which every pair of mutually unbiased orthonormal bases of $\\mathbb C^d$ is completely incompatible.\n\nThe exact classification to verify is\n$$\n\\bigl[\\text{every mutually unbiased pair of orthonormal bases of }\\mathbb C^d\n\\text{ is completely incompatible}\\bigr]\n\\quad\\Longleftrightarrow\\quad d\\in\\{2,3,5\\}.\n$$",
+      "title": "Dimensions where every mutually unbiased pair of bases is completely incompatible"
+    },
+    "zh": {
+      "contribution": "冻结目标给出完整的维数判定。维数二、三、五要求每一对互无偏正交归一基都完全不相容，其余每个至少为二的维数都要求存在一对互无偏而不完全不相容的基。",
+      "credit": "Stephan De Bièvre 提出这项全称分类，指出三个低维正例，并用离散傅里叶变换排除合数维数。Terence Tao 的不确定性原理支持关于素数维傅里叶基对的结论。随附工作稿用 Björck 型循环构造论证更高素数维的排除。",
+      "motivation": "互无偏性表示测得第一组基的单个结果后，第二组基的各个单独结果等可能。完全不相容研究保留成组测量结果时相应子空间的交，因此能区分更强的测量性质。",
+      "statement": "确定所有满足下述性质的维数 $d\\ge 2$：$\\mathbb C^d$ 中每一对互无偏正交归一基都完全不相容。\n\n待验证的完整分类为\n$$\n\\bigl[\\mathbb C^d\\text{ 中每一对互无偏正交归一基都完全不相容}\\bigr]\n\\quad\\Longleftrightarrow\\quad d\\in\\{2,3,5\\}.\n$$",
+      "title": "每一对互无偏正交归一基均完全不相容的维数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-094454-852B-UniversalCompleteIncompatibilityOfMutuallyUnbiasedBases",
+  "review_scope": {
+    "boundary_cases": "The dimension bound includes two. The size bound includes equality and permits either subset to be empty. No intersection condition is asserted for larger cardinality sums.",
+    "correspondence": {
+      "conclusion": "The universal basis pair property is equivalent to the dimension being two, three or five. The reverse implication proves all three positive cases, and the forward implication requires excluding every other admissible dimension.",
+      "correspondence": "A unitary choice of coordinates identifies the ambient space with complex EuclideanSpace. The original indices are relabeled by Fin, and the coordinate projection ranges are replaced by the identical spans of the selected basis vectors.",
+      "definitions": "Mutual unbiasedness is equality of all overlap moduli with the reciprocal square root of the dimension. Complete incompatibility is the zero intersection of the two coordinate projection ranges for every allowed pair of index sets.",
+      "hypotheses": "The dimension is a natural number of at least two. The two bases are orthonormal bases of the same complex Hilbert space, and the overlap equality is an antecedent for each pair.",
+      "reviewer": "site-review-E-aqMw9a4p54L3STFLYClLB6_uHSCHvW_nZR013mc6Q",
+      "scope": "This review covers the complete second question of Section Six. Its first question separately classifies dimensions admitting at least one basis pair with both mutual unbiasedness and complete incompatibility. The earlier conjecture concerns strong noncommutativity without complete incompatibility.",
+      "source_statement": "The second displayed question in Section Six of the fixed preprint asks to classify dimensions in which all mutually unbiased basis pairs are completely incompatible."
+    },
+    "dependencies": "The target uses Mathlib for EuclideanSpace, orthonormal bases, inner products, norms, square roots, finsets and submodules. The paper supplies definitions and partial results. The classification is the proof obligation.",
+    "domains": "Natural dimensions of at least two, two ordered complex orthonormal bases, independently chosen coordinate indices and finite subsets of the full index set.",
+    "nonvacuity": "The coordinate basis paired with the discrete Fourier basis is mutually unbiased at every admissible dimension. Counterexamples must therefore be sought among actual mutually unbiased pairs.",
+    "preparer": "site-publication-1f49a8c5303b4fe06cc70b0b446fe9be237bfc9e",
+    "reviewer": "site-review-E-aqMw9a4p54L3STFLYClLB6_uHSCHvW_nZR013mc6Q",
+    "source_sha256": "ff957bf13785874c07987700d7c9d3246bfda1f5422965a73aec148b51a603ac",
+    "target_digest": "9215e530d65b99a7e715d74ce2be8a5bd86b5d0dec144c8596404f03a38efeda"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stephan De Bièvre"
+    ],
+    "locator": "Section Six, page twenty-one, the second of the two displayed questions.",
+    "path": "README.md",
+    "prior_credit": "Stephan De Bièvre posed the classification question and identified dimensions two, three and five as positive cases. The paper excludes composite dimensions by the discrete Fourier transform and cites Terence Tao's prime-order uncertainty principle for the Fourier example in prime dimensions. The exclusion of higher prime dimensions uses a Björck-type circulant construction from quadratic characters.",
+    "revision": "1f49a8c5303b4fe06cc70b0b446fe9be237bfc9e",
+    "sha256": "ff957bf13785874c07987700d7c9d3246bfda1f5422965a73aec148b51a603ac"
+  },
+  "source_digest": "ff957bf13785874c07987700d7c9d3246bfda1f5422965a73aec148b51a603ac",
+  "sources": {
+    "README.md": {
+      "sha256": "ff957bf13785874c07987700d7c9d3246bfda1f5422965a73aec148b51a603ac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d →\n    ((∀ a b : OrthonormalBasis (Fin d) ℂ (EuclideanSpace ℂ (Fin d)),\n      (∀ i j : Fin d,\n        ‖(@Inner.inner ℂ (EuclideanSpace ℂ (Fin d)) _ (a i) (b j))‖ =\n          (1 : ℝ) / Real.sqrt (d : ℝ)) →\n      ∀ S T : Finset (Fin d), S.card + T.card ≤ d →\n        Submodule.span ℂ (a '' (↑S : Set (Fin d))) ⊓\n          Submodule.span ℂ (b '' (↑T : Set (Fin d))) = ⊥) ↔\n      (d = 2 ∨ d = 3 ∨ d = 5))\n",
+    "state": "preparing",
+    "target_digest": "9215e530d65b99a7e715d74ce2be8a5bd86b5d0dec144c8596404f03a38efeda"
+  },
+  "target_id": "proposition"
+}

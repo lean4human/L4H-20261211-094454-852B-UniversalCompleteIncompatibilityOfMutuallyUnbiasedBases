@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included, and dimensions zero and one are outside the nontrivial classification in the paper.",
+      "clause": "dimension-domain",
+      "conclusion": "For each admissible dimension the claim evaluates the full equivalence, rather than merely providing an example in that dimension.",
+      "definitions": "An integer dimension at least two has the same admissible values as a natural number subject to the Lean guard.",
+      "dependencies": "The guard uses natural order from Mathlib. No imported classification theorem is built into the target.",
+      "hypotheses": "Only the lower dimension bound is imposed at this level. Primality is neither an assumption nor an independent guard.",
+      "nonvacuity": "The dimension guard is satisfied at two and at all larger naturals, including composite dimensions and larger primes.",
+      "quantifiers": "The outer binder ranges over every natural dimension. The inclusive lower bound restricts where the classification must hold.",
+      "scope_and_credit": "The lower bound matches the nontrivial dimension convention in De Bièvre’s Section Six, including the nearby Theorem Ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same pair type is used in all admissible dimensions including two. The shift of indices from one to zero changes no cases.",
+      "clause": "complex-orthonormal-basis-pairs",
+      "conclusion": "The property under classification concerns every basis pair satisfying the mutual unbiasedness condition that follows the binder.",
+      "definitions": "Complex Euclidean space carries the standard Hermitian structure. OrthonormalBasis imposes both orthonormality and spanning.",
+      "dependencies": "Mathlib supplies complex EuclideanSpace, the finite index type and the orthonormal basis structure.",
+      "hypotheses": "Both bases belong to the same complex space. There is no real-space restriction or assumption on noncommuting projectors.",
+      "nonvacuity": "The coordinate basis and the normalized Fourier basis are examples of admissible orthonormal bases in every positive dimension.",
+      "quantifiers": "The two bases in an admissible fixed dimension are independently and universally quantified on the left of the equivalence.",
+      "scope_and_credit": "The introduction of the fixed preprint specifies two orthonormal bases of a finite-dimensional quantum Hilbert space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All entries are checked, including entries whose two index labels coincide. The real denominator is nonzero starting at dimension two.",
+      "clause": "mutual-unbiasedness",
+      "conclusion": "The implication requires complete incompatibility for each pair satisfying the exact modulus equality, with no approximation.",
+      "definitions": "The norm of the complex Hermitian overlap is its modulus. The right side divides one by the square root of the dimension in the reals.",
+      "dependencies": "The inner product, complex norm, real coercion and square root are Mathlib objects. The target depends on no special matrix family.",
+      "hypotheses": "Mutual unbiasedness is the antecedent for the selected basis pair. The dimension guard ensures the real square root is positive.",
+      "nonvacuity": "The coordinate and normalized Fourier bases yield the stipulated overlap modulus in every admissible dimension.",
+      "quantifiers": "Both cross-basis indices are universally quantified after choosing the two bases. The equality is required at every ordered index pair.",
+      "scope_and_credit": "The equality agrees with the mutual unbiasedness description on page twenty of Section Six of the De Bièvre preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty subsets are allowed on either side. Equality with the dimension is tested, and sums strictly above it are outside the definition.",
+      "clause": "coordinate-subsets-and-size",
+      "conclusion": "For every pair passing this inclusive bound, the next clause requires the associated coordinate spaces to intersect trivially.",
+      "definitions": "Every subset of the finite coordinate set is represented by a finset. Its card field is the number of distinct indices.",
+      "dependencies": "The finset coercions preserve membership when the selected indices are used as sets for the basis images.",
+      "hypotheses": "The only restriction on the subsets is that the sum of the two cardinalities is at most the common dimension.",
+      "nonvacuity": "Two empty subsets always pass the bound. At dimension two, singleton subsets on both sides also pass exactly at equality.",
+      "quantifiers": "The two index subsets are universally quantified for each mutually unbiased basis pair and range independently over the coordinate indices.",
+      "scope_and_credit": "Definition Four of the preprint defines complete incompatibility with this inclusive cardinality bound on all index subsets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The span is the zero submodule for an empty subset. A full index set can pair only with an empty set under the dimension bound.",
+      "clause": "projection-ranges-and-zero-intersection",
+      "conclusion": "The meet of the two submodules equals the bottom submodule precisely when their only common vector is the zero vector.",
+      "definitions": "The range of an orthogonal coordinate projector is exactly the complex span of the corresponding selected orthonormal basis vectors.",
+      "dependencies": "Mathlib submodule span, meet and bottom implement these operations directly. The determinant and support criteria are optional equivalents.",
+      "hypotheses": "Each span uses its own basis and its own index subset. The size bound and the mutual unbiasedness antecedent remain in force.",
+      "nonvacuity": "Positive cardinalities are allowed on both sides, and their spans can have a nonzero intersection for some basis pairs.",
+      "quantifiers": "The equality holds for every selected pair of subsets meeting the cardinality bound, within each qualifying pair of bases.",
+      "scope_and_credit": "The coordinate projectors are defined in Section Two. Definition Four in Section Five gives the zero intersection condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive list includes two, three and five. It excludes all other admissible dimensions, including four and all primes at least seven.",
+      "clause": "exact-classification-both-directions",
+      "conclusion": "From left to right, every dimension outside the list must admit a mutually unbiased counterexample. From right to left, all such pairs are completely incompatible in each of the three listed dimensions.",
+      "definitions": "Membership in the displayed set of dimensions is exactly the disjunction of three natural number equalities.",
+      "dependencies": "The target formulates both directions in Mathlib without assuming their truth. The paper’s minor criterion is a route to a proof, not a defining axiom.",
+      "hypotheses": "Only the dimension guard precedes the equivalence. The cross overlap condition lives within the universal property on its left side.",
+      "nonvacuity": "Mutually unbiased pairs exist in every admissible dimension by the Fourier example. Counterexamples outside the list must also satisfy mutual unbiasedness.",
+      "quantifiers": "For every dimension at least two, the universal property of its basis pairs is equivalent to membership in the three listed dimensions.",
+      "scope_and_credit": "Section Six expressly asks for the universal classification. De Bièvre records the three positive cases and composite exclusions, and leaves higher primes open in that version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f4f93e63460e8983ff1f3b2ce24e330d98b054e24f01de303f1a2e79b2153931",
+  "repository": "lean4human/L4H-20261211-094454-852B-UniversalCompleteIncompatibilityOfMutuallyUnbiasedBases",
+  "reviewer_operation": "site-review-E-aqMw9a4p54L3STFLYClLB6_uHSCHvW_nZR013mc6Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second displayed question on page twenty-one asks for all dimensions in which every mutually unbiased pair is completely incompatible. The manuscript and the Lean target both retain the nontrivial dimension range, all complex orthonormal basis pairs, the overlap condition for every index pair, and the condition on the intersection for all coordinate subsets meeting the inclusive cardinality bound. Binding the claimed dimension set by equivalence answers the entire question, since it requires both the universal result in each listed dimension and a mutually unbiased counterexample in every excluded dimension. The preprint provides partial results and leaves the remaining prime dimensions open. The fixed Trureturing declaration concerns the earlier strong noncommutativity conjecture.",
+  "source_digest": "ff957bf13785874c07987700d7c9d3246bfda1f5422965a73aec148b51a603ac",
+  "target_id": "proposition"
+}
